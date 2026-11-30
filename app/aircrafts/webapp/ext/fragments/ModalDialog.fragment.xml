@@ -7,6 +7,15 @@
         contentWidth="30rem">
         <content>
             <VBox class="sapUiSmallMargin">
+                <Label text="Cabin class:" labelFor="cabinClassSelect"/>
+                <Select id="cabinClassSelect" width="100%" selectedKey="Economy">
+                    <core:Item key="Economy" text="Economy"/>
+                    <core:Item key="PremiumEconomy" text="Premium Economy"/>
+                    <core:Item key="Business" text="Business"/>
+                    <core:Item key="First" text="First"/>
+                </Select>
+            </VBox>
+            <VBox class="sapUiSmallMargin">
                 <Label text="Initial seat number:" labelFor="initSeatNumber"/>
                 <Input id="initSeatNumber"/>
             </VBox>
