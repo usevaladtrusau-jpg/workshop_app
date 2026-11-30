@@ -7,7 +7,7 @@ service AirlineService {
   @odata.draft.enabled
   entity Aircrafts         as projection on al.db.Aircrafts;
 
-  @odata.draft.enabled
+  @Capabilities.UpdateRestrictions.Updatable: false
   entity AircraftsSeats    as projection on al.db.AircraftSeats;
 
   @odata.draft.enabled
