@@ -23,6 +23,14 @@
           "annotations": [],
           "odataVersion": "4.0"
         }
+      },
+       "seatsService": {
+        "uri": "/odata/v4/seats/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
       }
     },
     "crossNavigation": {
@@ -85,6 +93,15 @@
           "earlyRequests": true
         }
       },
+      "seats": {
+        "dataSource": "seatsService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
       "@i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "uri": "i18n/i18n.properties"
@@ -105,11 +122,6 @@
           "pattern": "Aircrafts({key}):?query:",
           "name": "AircraftsObjectPage",
           "target": "AircraftsObjectPage"
-        },
-        {
-          "pattern": "Aircrafts({key})/seats({key2}):?query:",
-          "name": "AircraftsSeatsObjectPage",
-          "target": "AircraftsSeatsObjectPage"
         }
       ],
       "targets": {
@@ -147,39 +159,32 @@
               "editableHeaderContent": false,
               "contextPath": "/Aircrafts",
               "navigation": {
-                "seats": {
-                  "detail": {
-                    "route": "AircraftsSeatsObjectPage"
-                  }
-                }
               },
               "controlConfiguration": {
                 "seats/@com.sap.vocabularies.UI.v1.LineItem#Seats": {
                   "tableSettings": {
-                    "type": "ResponsiveTable"
+                    "type": "ResponsiveTable",
+                    "rowPress": "",
+                    "selectionMode": "Multi"
                   },
                   "actions": {
                     "FillAirctaftSeats": {
                       "press": "aircrafts.ext.controller.HandleFillAircraftSeats.handleFillAircraftSeats",
                       "visible": true,
-                      "enabled": true,
+                      "enabled": "{= ${HasActiveEntity} === true || ${IsActiveEntity} === true }",
                       "requiresSelection": false,
-                      "text": "FillAircraftSeats"
+                      "text": "fill aircraft seats"
+                    },
+                    "deleteSelectedSeats": {
+                      "press": "aircrafts.ext.controller.HandleDeleteAircraftSeats.handleDeleteSeats",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": true,
+                      "text": "Delete"
                     }
                   }
                 }
               }
-            }
-          }
-        },
-        "AircraftsSeatsObjectPage": {
-          "type": "Component",
-          "id": "AircraftsSeatsObjectPage",
-          "name": "sap.fe.templates.ObjectPage",
-          "options": {
-            "settings": {
-              "editableHeaderContent": false,
-              "contextPath": "/Aircrafts/seats"
             }
           }
         }
