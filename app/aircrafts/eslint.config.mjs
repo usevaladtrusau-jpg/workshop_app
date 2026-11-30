@@ -1,5 +1,14 @@
-import fioriTools from '@sap-ux/eslint-plugin-fiori-tools';
+import rootConfig from "../../eslint.config.mjs";
 
 export default [
-    ...fioriTools.configs.recommended
+  ...rootConfig,
+  {
+    files: ["**/*.ts"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
 ];
