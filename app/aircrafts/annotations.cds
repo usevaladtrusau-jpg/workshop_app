@@ -38,6 +38,12 @@ annotate service.Aircrafts with @(
   },
   UI.Facets                    : [
     {
+      $Type : 'UI.ReferenceFacet',
+      ID    : 'GeneratedFacet1',
+      Label : 'General Information',
+      Target: '@UI.FieldGroup#GeneratedGroup',
+    },
+    {
       $Type : 'UI.CollectionFacet',
       Label : 'Aircraft Seats',
       ID    : 'AircraftSeats',
@@ -47,12 +53,7 @@ annotate service.Aircrafts with @(
         Target: 'seats/@UI.LineItem#Seats',
       }, ],
     },
-    {
-      $Type : 'UI.ReferenceFacet',
-      ID    : 'GeneratedFacet1',
-      Label : 'General Information',
-      Target: '@UI.FieldGroup#GeneratedGroup',
-    },
+
   ],
   UI.LineItem                  : [
     {
@@ -98,5 +99,7 @@ annotate service.Aircrafts with {
     },
   );
 };
+
+annotate AirlineService.AircraftsSeats with @(UI.DeleteHidden: true);
 
 annotate service.AircraftsSeats with @(UI.LineItem #Seats: []);
