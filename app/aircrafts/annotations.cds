@@ -102,4 +102,15 @@ annotate service.Aircrafts with {
 
 annotate AirlineService.AircraftsSeats with @(UI.DeleteHidden: true);
 
-annotate service.AircraftsSeats with @(UI.LineItem #Seats: []);
+annotate service.AircraftsSeats with @(UI.LineItem #Seats: [
+  {
+    $Type: 'UI.DataField',
+    Label: 'seat number',
+    Value: seatNumber
+  },
+  {
+    $Type: 'UI.DataField',
+    Label: 'class',
+    Value: cabinClass,
+  }
+]);
