@@ -1,5 +1,3 @@
-import cds from "@sap/cds";
-
 import { Aircrafts, AircraftSeats } from "#cds-models/airline/db";
 import { AircraftSeat } from "#cds-models/airline/db";
 
@@ -9,12 +7,10 @@ export class SeatsRepository {
       return false;
     }
 
-    const record = await cds.tx(async () => {
-      return await SELECT.one
-        .from(Aircrafts)
-        .columns("ID")
-        .where({ ID: aircraftID });
-    });
+    const record = await SELECT.one
+      .from(Aircrafts)
+      .columns("ID")
+      .where({ ID: aircraftID });
 
     return Boolean(record);
   }
