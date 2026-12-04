@@ -16,44 +16,50 @@
  ******************************************************************************/
 
 import opaTest from "sap/ui/test/opaQunit";
-import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
+
 import runner from "./pages/JourneyRunner";
+import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
 
 function journey() {
-    QUnit.module("AircraftsListListReport journey");
+  QUnit.module("AircraftsListListReport journey");
 
-    const defaultTableId = "";
+  const defaultTableId = "";
 
-    opaTest("Start application", function (Given: Given, _When: When, Then: Then) {
-        Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
-        Given.iResetTestData();
-        Given.iStartMyApp();
+  opaTest(
+    "Start application",
+    function (Given: Given, _When: When, Then: Then) {
+      Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
+      Given.iResetTestData();
+      Given.iStartMyApp();
 
-        Then.onTheAircraftsListGenerated.iSeeThisPage();
-    });
+      Then.onTheAircraftsListGenerated.iSeeThisPage();
+    },
+  );
 
+  // Note: this test will only work if the ListReport page has a search field and shows data that matches the search term. Please ensure that the test data and search term are set up accordingly.
+  // opaTest("Perform a global search and check the result", function (Given: Given, When: When, Then: Then) {
+  //     When.onTheAircraftsListGenerated.onFilterBar().iChangeSearchField("Search Term");
+  //     When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
+  //     Then.onTheAircraftsListGenerated.onTable(defaultTableId).iCheckRows();
+  //     When.onTheAircraftsListGenerated.onFilterBar().iChangeSearchField(undefined);
+  //     Then.onTheAircraftsListGenerated.onFilterBar().iCheckSearchField(undefined);
+  // });
 
-    // Note: this test will only work if the ListReport page has a search field and shows data that matches the search term. Please ensure that the test data and search term are set up accordingly.
-    // opaTest("Perform a global search and check the result", function (Given: Given, When: When, Then: Then) {
-    //     When.onTheAircraftsListGenerated.onFilterBar().iChangeSearchField("Search Term");
-    //     When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
-    //     Then.onTheAircraftsListGenerated.onTable(defaultTableId).iCheckRows();
-    //     When.onTheAircraftsListGenerated.onFilterBar().iChangeSearchField(undefined);
-    //     Then.onTheAircraftsListGenerated.onFilterBar().iCheckSearchField(undefined);
-    // });
+  opaTest(
+    "Navigate to ObjectPage",
+    function (_Given: Given, When: When, Then: Then) {
+      // Note: this test will fail if the ListReport page doesn't show any data
+      When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
+      Then.onTheAircraftsListGenerated.onTable(defaultTableId).iCheckRows();
+      When.onTheAircraftsListGenerated.onTable(defaultTableId).iPressRow(0);
+      Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
+    },
+  );
 
-    opaTest("Navigate to ObjectPage", function (_Given: Given, When: When, Then: Then) {
-        // Note: this test will fail if the ListReport page doesn't show any data
-        When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
-        Then.onTheAircraftsListGenerated.onTable(defaultTableId).iCheckRows();
-        When.onTheAircraftsListGenerated.onTable(defaultTableId).iPressRow(0);
-        Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
-    });
-
-    opaTest("Teardown", function (Given: Given) {
-        // Cleanup
-        Given.iTearDownMyApp();
-    });
+  opaTest("Teardown", function (Given: Given) {
+    // Cleanup
+    Given.iTearDownMyApp();
+  });
 }
 
 runner.run([journey]);

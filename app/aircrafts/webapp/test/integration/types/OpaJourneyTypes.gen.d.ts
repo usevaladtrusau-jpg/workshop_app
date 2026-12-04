@@ -11,15 +11,34 @@
  * ╚═══════════════════════════════════════════════════════════════════════╝ *
  ******************************************************************************/
 
-import type Opa5 from "sap/ui/test/Opa5";
-import type { actions as ListReportActions, assertions as ListReportAssertions } from "sap/fe/test/ListReport";
-import type { actions as ObjectPageActions, assertions as ObjectPageAssertions } from "sap/fe/test/ObjectPage";
-import type { actions as TemplatePageActions, assertions as TemplatePageAssertions } from "sap/fe/test/TemplatePage";
-import type Shell from "sap/fe/test/Shell";
 import type BaseArrangements from "sap/fe/test/BaseArrangements";
-import type { actions as AircraftsListGeneratedCustomActions, assertions as AircraftsListGeneratedCustomAssertions } from "../pages/AircraftsList.gen";
-import type { actions as AircraftsObjectPageGeneratedCustomActions, assertions as AircraftsObjectPageGeneratedCustomAssertions } from "../pages/AircraftsObjectPage.gen";
-import type { actions as AircraftsSeatsObjectPageGeneratedCustomActions, assertions as AircraftsSeatsObjectPageGeneratedCustomAssertions } from "../pages/AircraftsSeatsObjectPage.gen";
+import type {
+  actions as ListReportActions,
+  assertions as ListReportAssertions,
+} from "sap/fe/test/ListReport";
+import type {
+  actions as ObjectPageActions,
+  assertions as ObjectPageAssertions,
+} from "sap/fe/test/ObjectPage";
+import type Shell from "sap/fe/test/Shell";
+import type {
+  actions as TemplatePageActions,
+  assertions as TemplatePageAssertions,
+} from "sap/fe/test/TemplatePage";
+import type Opa5 from "sap/ui/test/Opa5";
+
+import type {
+  actions as AircraftsListGeneratedCustomActions,
+  assertions as AircraftsListGeneratedCustomAssertions,
+} from "../pages/AircraftsList.gen";
+import type {
+  actions as AircraftsObjectPageGeneratedCustomActions,
+  assertions as AircraftsObjectPageGeneratedCustomAssertions,
+} from "../pages/AircraftsObjectPage.gen";
+import type {
+  actions as AircraftsSeatsObjectPageGeneratedCustomActions,
+  assertions as AircraftsSeatsObjectPageGeneratedCustomAssertions,
+} from "../pages/AircraftsSeatsObjectPage.gen";
 
 /**
  * Enables OPA5 fluent `.and` chaining on page objects and their sub-objects.
@@ -29,33 +48,77 @@ import type { actions as AircraftsSeatsObjectPageGeneratedCustomActions, asserti
  * When.onTheListReportGenerated.onFilterBar().iExecuteSearch().and.iClearFilterBar();
  */
 type WithAnd<T> = {
-    [K in keyof T | 'and']: K extends 'and'
-        ? WithAnd<T>
-        : K extends keyof T
-        ? T[K] extends (...args: infer A) => infer R
-            ? (...args: A) => (R extends Opa5 | object ? (keyof R extends never ? WithAnd<T> : [R] extends [Opa5] ? WithAnd<T> : WithAnd<R>) : WithAnd<T>)
-            : T[K]
-        : never;
+  [K in keyof T | "and"]: K extends "and"
+    ? WithAnd<T>
+    : K extends keyof T
+      ? T[K] extends (...args: infer A) => infer R
+        ? (
+            ...args: A
+          ) => R extends Opa5 | object
+            ? keyof R extends never
+              ? WithAnd<T>
+              : [R] extends [Opa5]
+                ? WithAnd<T>
+                : WithAnd<R>
+            : WithAnd<T>
+        : T[K]
+      : never;
 };
 
-export type Given = Opa5 & BaseArrangements & {
+export type Given = Opa5 &
+  BaseArrangements & {
     iTearDownMyApp: () => Given;
     iStartMyApp: (sAppHash?: string, mInUrlParameters?: object) => Given;
-    iResetMockData: (oAppInfo?: { AppId?: string; ServiceUri?: string }) => Given;
+    iResetMockData: (oAppInfo?: {
+      AppId?: string;
+      ServiceUri?: string;
+    }) => Given;
     iResetTestData: () => Given;
     and: Given;
-};
+  };
 
-export type When = Opa5 & BaseArrangements & {
-    onTheAircraftsListGenerated: WithAnd<Opa5 & ListReportActions & TemplatePageActions & typeof AircraftsListGeneratedCustomActions>;
-    onTheAircraftsObjectPageGenerated: WithAnd<Opa5 & ObjectPageActions & TemplatePageActions & typeof AircraftsObjectPageGeneratedCustomActions>;
-    onTheAircraftsSeatsObjectPageGenerated: WithAnd<Opa5 & ObjectPageActions & TemplatePageActions & typeof AircraftsSeatsObjectPageGeneratedCustomActions>;
+export type When = Opa5 &
+  BaseArrangements & {
+    onTheAircraftsListGenerated: WithAnd<
+      Opa5 &
+        ListReportActions &
+        TemplatePageActions &
+        typeof AircraftsListGeneratedCustomActions
+    >;
+    onTheAircraftsObjectPageGenerated: WithAnd<
+      Opa5 &
+        ObjectPageActions &
+        TemplatePageActions &
+        typeof AircraftsObjectPageGeneratedCustomActions
+    >;
+    onTheAircraftsSeatsObjectPageGenerated: WithAnd<
+      Opa5 &
+        ObjectPageActions &
+        TemplatePageActions &
+        typeof AircraftsSeatsObjectPageGeneratedCustomActions
+    >;
     onTheShell: Shell;
-};
+  };
 
-export type Then = Opa5 & BaseArrangements & {
-    onTheAircraftsListGenerated: WithAnd<Opa5 & ListReportAssertions & TemplatePageAssertions & typeof AircraftsListGeneratedCustomAssertions>;
-    onTheAircraftsObjectPageGenerated: WithAnd<Opa5 & ObjectPageAssertions & TemplatePageAssertions & typeof AircraftsObjectPageGeneratedCustomAssertions>;
-    onTheAircraftsSeatsObjectPageGenerated: WithAnd<Opa5 & ObjectPageAssertions & TemplatePageAssertions & typeof AircraftsSeatsObjectPageGeneratedCustomAssertions>;
+export type Then = Opa5 &
+  BaseArrangements & {
+    onTheAircraftsListGenerated: WithAnd<
+      Opa5 &
+        ListReportAssertions &
+        TemplatePageAssertions &
+        typeof AircraftsListGeneratedCustomAssertions
+    >;
+    onTheAircraftsObjectPageGenerated: WithAnd<
+      Opa5 &
+        ObjectPageAssertions &
+        TemplatePageAssertions &
+        typeof AircraftsObjectPageGeneratedCustomAssertions
+    >;
+    onTheAircraftsSeatsObjectPageGenerated: WithAnd<
+      Opa5 &
+        ObjectPageAssertions &
+        TemplatePageAssertions &
+        typeof AircraftsSeatsObjectPageGeneratedCustomAssertions
+    >;
     onTheShell: Shell;
-};
+  };
