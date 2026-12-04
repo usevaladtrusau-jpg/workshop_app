@@ -16,29 +16,31 @@
  ******************************************************************************/
 
 import opaTest from "sap/ui/test/opaQunit";
-import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
+
 import runner from "./pages/JourneyRunner";
+import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
 
 function journey() {
-    QUnit.module("AircraftsObjectPageObjectPage journey");
+  QUnit.module("AircraftsObjectPageObjectPage journey");
 
-    opaTest("Navigate to AircraftsObjectPageObjectPage", function (Given: Given, When: When, Then: Then) {
-        Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
-        Given.iResetTestData();
-        Given.iStartMyApp();
-        When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
-        Then.onTheAircraftsListGenerated.onTable("").iCheckRows();
-        When.onTheAircraftsListGenerated.onTable("").iPressRow(0);
+  opaTest(
+    "Navigate to AircraftsObjectPageObjectPage",
+    function (Given: Given, When: When, Then: Then) {
+      Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
+      Given.iResetTestData();
+      Given.iStartMyApp();
+      When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
+      Then.onTheAircraftsListGenerated.onTable("").iCheckRows();
+      When.onTheAircraftsListGenerated.onTable("").iPressRow(0);
 
-        Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
-    });
+      Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
+    },
+  );
 
-
-
-    opaTest("Teardown", function (Given: Given) {
-        // Cleanup
-        Given.iTearDownMyApp();
-    });
+  opaTest("Teardown", function (Given: Given) {
+    // Cleanup
+    Given.iTearDownMyApp();
+  });
 }
 
 runner.run([journey]);

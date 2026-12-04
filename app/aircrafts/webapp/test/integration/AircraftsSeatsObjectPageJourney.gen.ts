@@ -16,33 +16,39 @@
  ******************************************************************************/
 
 import opaTest from "sap/ui/test/opaQunit";
-import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
+
 import runner from "./pages/JourneyRunner";
+import type { Given, When, Then } from "./types/OpaJourneyTypes.gen";
 
 function journey() {
-    QUnit.module("AircraftsSeatsObjectPageObjectPage journey");
+  QUnit.module("AircraftsSeatsObjectPageObjectPage journey");
 
-    opaTest("Navigate to AircraftsSeatsObjectPageObjectPage", function (Given: Given, When: When, Then: Then) {
-        Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
-        Given.iResetTestData();
-        Given.iStartMyApp();
-        When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
-        Then.onTheAircraftsListGenerated.onTable("").iCheckRows();
-        When.onTheAircraftsListGenerated.onTable("").iPressRow(0);
+  opaTest(
+    "Navigate to AircraftsSeatsObjectPageObjectPage",
+    function (Given: Given, When: When, Then: Then) {
+      Given.iResetMockData({ ServiceUri: "/odata/v4/airline/" });
+      Given.iResetTestData();
+      Given.iStartMyApp();
+      When.onTheAircraftsListGenerated.onFilterBar().iExecuteSearch();
+      Then.onTheAircraftsListGenerated.onTable("").iCheckRows();
+      When.onTheAircraftsListGenerated.onTable("").iPressRow(0);
 
-        Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
-        Then.onTheAircraftsObjectPageGenerated.onTable({ property: "seats" }).iCheckRows();
-        When.onTheAircraftsObjectPageGenerated.onTable({ property: "seats" }).iPressRow(0);
+      Then.onTheAircraftsObjectPageGenerated.iSeeThisPage();
+      Then.onTheAircraftsObjectPageGenerated
+        .onTable({ property: "seats" })
+        .iCheckRows();
+      When.onTheAircraftsObjectPageGenerated
+        .onTable({ property: "seats" })
+        .iPressRow(0);
 
-        Then.onTheAircraftsSeatsObjectPageGenerated.iSeeThisPage();
-    });
+      Then.onTheAircraftsSeatsObjectPageGenerated.iSeeThisPage();
+    },
+  );
 
-
-
-    opaTest("Teardown", function (Given: Given) {
-        // Cleanup
-        Given.iTearDownMyApp();
-    });
+  opaTest("Teardown", function (Given: Given) {
+    // Cleanup
+    Given.iTearDownMyApp();
+  });
 }
 
 runner.run([journey]);
