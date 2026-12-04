@@ -9,7 +9,7 @@ import View from "sap/ui/core/mvc/View";
 import Context from "sap/ui/model/odata/v4/Context";
 import ODataModel from "sap/ui/model/odata/v4/ODataModel";
 
-import { CabinClass, InputIdsType, SeatRangeInput } from "./types";
+import { CabinClass, InputIdsType } from "./types";
 /**
  * Generated event handler.
  *
@@ -87,16 +87,12 @@ export async function handleFillAircraftSeats(
           ).getSelectedKey() as CabinClass;
 
           try {
-            const input: SeatRangeInput = {
-              aircraftID: sAircraftId,
-              cabinClass: sCabinClass,
-              seatInitNum: +seatInitValue,
-              seatFinalNum: +seatFinalValue,
-              excludeNumbers: excludeNumbersValue,
-            };
-
             const oOperation = oSeatsModel.bindContext("/fillAircraft(...)");
-            oOperation.setParameter("input", input);
+            oOperation.setParameter("aircraftID", sAircraftId);
+            oOperation.setParameter("cabinClass", sCabinClass);
+            oOperation.setParameter("seatInitNum", +seatInitValue);
+            oOperation.setParameter("seatFinalNum", +seatFinalValue);
+            oOperation.setParameter("excludeNumbers", excludeNumbersValue);
 
             await oOperation.execute();
 
