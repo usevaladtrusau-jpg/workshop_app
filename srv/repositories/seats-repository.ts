@@ -2,7 +2,7 @@ import { Aircrafts, AircraftSeats } from "#cds-models/airline/db";
 import { AircraftSeat } from "#cds-models/airline/db";
 
 export class SeatsRepository {
-  public async checkIfAircraftExists(aircraftID: string): Promise<boolean> {
+  public async existsAircraftById(aircraftID: string): Promise<boolean> {
     if (!aircraftID) {
       return false;
     }

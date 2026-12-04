@@ -16,7 +16,7 @@ export class SeatsHandler {
     const excludingDigits: Record<string, boolean> = {};
     const aircraftSeats: Array<AircraftSeat> = new Array<AircraftSeat>();
 
-    if (!(await this.seatsRepository.checkIfAircraftExists(aircraftID)))
+    if (!(await this.seatsRepository.existsAircraftById(aircraftID)))
       throw new Error(`Aircraft with ID '${aircraftID}' not found.`);
 
     if (excludeNumbers.length > 0) {
