@@ -5,6 +5,9 @@ import Stripe from "stripe";
 import { TicketStatus } from "./srv/handlers/payment/constants";
 import { TicketRepository } from "./srv/repositories/ticket-repositories";
 import { getVariable } from "./srv/utils/common";
+import { Logger } from "./srv/utils/logger";
+
+Logger.initialize();
 
 const ticketRepository = new TicketRepository();
 
