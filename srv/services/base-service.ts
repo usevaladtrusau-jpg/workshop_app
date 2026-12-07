@@ -14,7 +14,7 @@ export class BaseService extends cds.ApplicationService {
   }
 
   init() {
-    this.log = cds.log(this.name.toUpperCase());
+    this.log = cds.log(this.name);
     this.on("error", (error, request) => this.handleError(error, request));
     return super.init();
   }
@@ -23,12 +23,9 @@ export class BaseService extends cds.ApplicationService {
     const err = error as AppError;
     const status = Number(err.code ?? err.status ?? err.statusCode ?? 500);
 
-    const logParts = [
-      `[${this.name}]`,
-      status,
-      request?.event,
-      err.stack ?? err.message,
-    ].filter((value) => value !== undefined && value !== null && value !== "");
+    const logParts = [status, request?.event, err.stack ?? err.message].filter(
+      (value) => value !== undefined && value !== null && value !== "",
+    );
 
     const logMessage = logParts.join(" - ");
 
