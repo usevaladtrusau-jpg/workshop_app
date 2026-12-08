@@ -1,6 +1,7 @@
 import cds from "@sap/cds";
 
 import { SeatsHandler } from "../../handlers/seats/seats-handler";
+import { BaseService } from "../base-service";
 
 import { SeatsValidation } from "./seats-validation";
 
@@ -13,7 +14,7 @@ export type SeatRangeInput = {
   seatFinalNum: number;
   excludeNumbers: string;
 };
-export class SeatsService extends cds.ApplicationService {
+export class SeatsService extends BaseService {
   private readonly seatsHandler: SeatsHandler = new SeatsHandler();
 
   async init() {
@@ -33,8 +34,7 @@ export class SeatsService extends cds.ApplicationService {
       return await this.seatsHandler.fillAircraft(req.data);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
-
-      return req.reject(500, `Failed to retrieve credential ${message}`);
+      return req.reject(500, message);
     }
   }
 }
