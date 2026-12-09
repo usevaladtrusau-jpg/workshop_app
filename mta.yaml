@@ -227,7 +227,7 @@ modules:
   - name: airline-destination-content
     type: com.sap.application.content
     requires:
-    - name: airline-destination-service
+    - name: airline-ui-destination-service
       parameters:
         content-target: true
     - name: airline-app-html5-repo-host
@@ -363,6 +363,12 @@ resources:
       service-name: airline-credentials-store
 
   - name: airline-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+     service: destination
+     service-plan: lite
+
+  - name: airline-ui-destination-service
     type: org.cloudfoundry.managed-service
     parameters:
       config:
