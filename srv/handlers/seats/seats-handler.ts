@@ -1,8 +1,10 @@
 import { AircraftSeat } from "#cds-models/airline/db";
 
+import { AircraftsRepository } from "../../repositories/aircrafts-repository";
 import { SeatsRepository } from "../../repositories/seats-repository";
 import { SeatRangeInput } from "../../services/seats/seats-service";
 export class SeatsHandler {
+  private readonly aircraftsRepository = new AircraftsRepository();
   private readonly seatsRepository = new SeatsRepository();
 
   public async fillAircraft({
@@ -16,7 +18,7 @@ export class SeatsHandler {
     const excludingDigits: Record<string, boolean> = {};
     const aircraftSeats: Array<AircraftSeat> = new Array<AircraftSeat>();
 
-    if (!(await this.seatsRepository.existsAircraftById(aircraftID)))
+    if (!(await this.aircraftsRepository.existsById(aircraftID)))
       throw new Error(`Aircraft with ID '${aircraftID}' not found.`);
 
     if (excludeNumbers.length > 0) {
