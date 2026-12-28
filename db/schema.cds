@@ -11,3 +11,4 @@ using from './model/payments';
 using from './model/routes';
 using from './model/seatReservations';
 using from './model/tickets';
+using from './model/maintenanceOrders';
