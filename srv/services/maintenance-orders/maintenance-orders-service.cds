@@ -1,5 +1,6 @@
 using {airline.db as db} from '../../../db/schema';
 
+@requires: 'authenticated-user'
 service MaintenanceOrdersService {
 
   action createMaintenanceOrder(externalId: String(50),
@@ -9,3 +10,8 @@ service MaintenanceOrdersService {
                                 status: db.MaintenanceOrderStatuses) returns String;
 
 }
+
+annotate MaintenanceOrdersService.createMaintenanceOrder with @restrict: [{
+  grant: 'EXECUTE',
+  to   : ['CreateMaintenanceOrders']
+}];

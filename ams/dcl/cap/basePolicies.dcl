@@ -1,6 +1,6 @@
 // ---------------------------------HEADER_START-----------------------------------------------
 // Generated from a CAP model by the SAP AMS Plugin (@sap/ams) 3.10.0
-// hash of generated content: 3863c4a2bbf6670e28bff9a23d301908f3bdc530522a40acb90065af05f81ece
+// hash of generated content: 2c3485f5bcda72e43f7ef31a8a276fd7dbabc7151da389491bcd7993e940e486
 // ----------------------------------HEADER_END------------------------------------------------
 
 POLICY "CreateAircraftModels" {
@@ -37,6 +37,10 @@ POLICY "CreateCustomers" {
 
 POLICY "CreateFlights" {
 	ASSIGN ROLE "CreateFlights";
+}
+
+POLICY "CreateMaintenanceOrders" {
+	ASSIGN ROLE "CreateMaintenanceOrders";
 }
 
 POLICY "CreatePayments" {

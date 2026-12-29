@@ -204,6 +204,10 @@
   {
    "name": "$XSAPPNAME.CreateTickets",
    "description": "Create Tickets requests"
+  },
+  {
+  "name": "$XSAPPNAME.CreateMaintenanceOrders",
+  "description": "Create maintenance orders"
   }
  ],
  "attributes": [],
@@ -264,6 +268,13 @@
     "$XSAPPNAME.ReadAircrafts",
     "$XSAPPNAME.ReadSeatReservations"
    ]
+  },
+  {
+  "name": "MaintenanceManagement",
+  "description": "Manage aircraft maintenance orders",
+  "scope-references": [
+    "$XSAPPNAME.CreateMaintenanceOrders"
+  ]
   },
   {
    "name": "FinanceManager",
@@ -341,5 +352,8 @@
     "$XSAPPNAME.ReadSecrets"
    ]
   }
+ ],
+ "authorities": [
+   "$XSAPPNAME.CreateMaintenanceOrders"
  ]
 }

@@ -22,13 +22,6 @@ export class MaintenanceOrdersService extends BaseService {
       return req.reject(400, message);
     }
 
-    try {
-      return await this.maintenanceOrdersHandler.createMaintenanceOrder(
-        req.data,
-      );
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : String(error);
-      return req.reject(500, message);
-    }
+    return await this.maintenanceOrdersHandler.createMaintenanceOrder(req.data);
   }
 }
