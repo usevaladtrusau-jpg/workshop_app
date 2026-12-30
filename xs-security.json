@@ -342,7 +342,9 @@
     "$XSAPPNAME.CreateSeatReservations",
     "$XSAPPNAME.DeleteTickets",
     "$XSAPPNAME.UpdateTickets",
-    "$XSAPPNAME.CreateTickets"
+    "$XSAPPNAME.CreateTickets",
+    "$XSAPPNAME.CreateMaintenanceOrders"
+
    ]
   },
   {
@@ -352,8 +354,5 @@
     "$XSAPPNAME.ReadSecrets"
    ]
   }
- ],
- "authorities": [
-   "$XSAPPNAME.CreateMaintenanceOrders"
  ]
 }

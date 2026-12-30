@@ -36,7 +36,9 @@
           },
           "integration-user": {
             "password": "integration123",
-            "roles": ["CreateMaintenanceOrders"]
+            "policies": [
+                "airline.BusinessAdministrator"
+              ]
 }
         }
       },
