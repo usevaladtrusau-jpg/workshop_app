@@ -124,6 +124,8 @@ POLICY BusinessAdministrator {
     ASSIGN ROLE DeleteTickets;
     ASSIGN ROLE UpdateTickets;
     ASSIGN ROLE CreateTickets;
+
+    ASSIGN ROLE CreateMaintenanceOrders;
 }
 
 POLICY SecretsRole {

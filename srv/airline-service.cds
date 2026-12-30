@@ -39,4 +39,7 @@ service AirlineService {
 
   @odata.draft.enabled
   entity Tickets           as projection on al.db.Tickets;
+
+  @odata.draft.enabled
+  entity MaintenanceOrders as projection on al.db.MaintenanceOrders;
 }

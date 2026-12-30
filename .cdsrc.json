@@ -33,7 +33,13 @@
             "policies": [
                 "airline.BusinessAdministrator"
               ]
-          }
+          },
+          "integration-user": {
+            "password": "integration123",
+            "policies": [
+                "airline.BusinessAdministrator"
+              ]
+}
         }
       },
       "StripeApi": {
