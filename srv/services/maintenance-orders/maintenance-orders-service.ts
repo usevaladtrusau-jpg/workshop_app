@@ -10,18 +10,29 @@ export class MaintenanceOrdersService extends BaseService {
   private readonly maintenanceOrdersHandler = new MaintenanceOrdersHandler();
 
   async init() {
-    this.on("createMaintenanceOrder", this.onCreateMaintenanceOrder);
+    this.before(
+      "createMaintenanceOrder",
+      (req: cds.Request<MaintenanceOrderInput>) => {
+        const { isValid, message } = MaintenanceOrdersValidation.validate(
+          req.data,
+        );
+
+        if (!isValid) {
+          req.reject(400, message);
+        }
+      },
+    );
+
+    this.on(
+      "createMaintenanceOrder",
+      (req: cds.Request<MaintenanceOrderInput>) =>
+        this.onCreateMaintenanceOrder(req),
+    );
 
     await super.init();
   }
 
   async onCreateMaintenanceOrder(req: cds.Request<MaintenanceOrderInput>) {
-    const { isValid, message } = MaintenanceOrdersValidation.validate(req.data);
-
-    if (!isValid) {
-      return req.reject(400, message);
-    }
-
-    return await this.maintenanceOrdersHandler.createMaintenanceOrder(req.data);
+    return this.maintenanceOrdersHandler.createMaintenanceOrder(req.data);
   }
 }
